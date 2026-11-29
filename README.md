@@ -40,25 +40,29 @@ cd Game_R1
 psql -U postgres -c "CREATE DATABASE gameplatform;"
 ```
 
-### 2. Backend
+### 2. Backend (Windows PowerShell)
 
-```bash
+```powershell
 cd backend
-npm install
-copy .env.example .env      # macOS/Linux ใช้: cp .env.example .env
+npm.cmd install
+Copy-Item .env.example .env # ถ้ามี .env อยู่แล้ว อย่าคัดลอกทับ
 # แก้ .env ใส่รหัสผ่าน Postgres ของเครื่องตัวเอง และตั้ง JWT_SECRET
-npx prisma migrate dev --name init
-npm run seed                # ข้อมูลทดสอบ (รหัสผ่านทุกบัญชี: password123)
-npm run dev                 # http://localhost:5000
+npx.cmd prisma migrate dev --name init
+npm.cmd run seed            # สร้างบัญชีทดสอบ (รหัสผ่าน: password123)
+npm.cmd run dev             # http://localhost:5000
 ```
+
+macOS/Linux ให้ใช้ `npm`/`npx` แทน `npm.cmd`/`npx.cmd` และใช้ `cp .env.example .env` แทน `Copy-Item`
 
 ### 3. Frontend (เปิด terminal ใหม่อีกอัน)
 
-```bash
+```powershell
 cd frontend
-npm install
-npm run dev                 # http://localhost:5173
+npm.cmd install
+npm.cmd run dev             # http://localhost:5173
 ```
+
+`npm run seed` สร้างบัญชีทดสอบที่ระบุด้านล่างเท่านั้น บัญชีและข้อมูลส่วนตัวที่อยู่ในฐานข้อมูลเครื่องอื่นจะไม่ถ่ายโอนมากับ GitHub
 
 Frontend จะส่งคำขอ `/api` ไปยัง backend ที่ `http://localhost:5000` ดังนั้นให้เปิด backend และ frontend ค้างไว้คนละ Terminal ระหว่างทดสอบ
 
