@@ -28,8 +28,8 @@ Digital Game Sales and Management Platform System
 ## วิธีรันครั้งแรก
 
 ```bash
-git clone https://github.com/Frostbitzilla/Game_Edit.git
-cd Game_Edit
+git clone https://github.com/Frostbitzilla/Game_R1.git
+cd Game_R1
 ```
 
 ### 1. ฐานข้อมูล
