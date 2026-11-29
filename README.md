@@ -66,6 +66,18 @@ npm.cmd run dev             # http://localhost:5173
 
 Frontend จะส่งคำขอ `/api` ไปยัง backend ที่ `http://localhost:5000` ดังนั้นให้เปิด backend และ frontend ค้างไว้คนละ Terminal ระหว่างทดสอบ
 
+### ใช้ฐานข้อมูลตัวอย่างที่แนบมากับโปรเจกต์
+
+ไฟล์ `database/gameplatform.backup` เป็นสำเนาฐานข้อมูล PostgreSQL สำหรับให้สมาชิกทีม Restore ไปใช้ ข้อมูลจะเป็นสำเนาตามเวลาที่สร้างไฟล์ ไม่ได้ sync กันระหว่างเครื่อง
+
+1. สร้างฐานข้อมูลว่างชื่อ `gameplatform` ใน pgAdmin
+2. คลิกขวาฐานข้อมูล `gameplatform` → **Restore…** เลือกไฟล์ `database/gameplatform.backup` และตั้ง Format เป็น **Custom or tar** แล้วกด Restore
+3. ตั้งค่า `backend/.env` ตามขั้นตอนด้านบน โดยใช้รหัสผ่าน PostgreSQL ของเครื่องตัวเอง
+4. ใน `backend` รัน `npm.cmd install` และ `npx.cmd prisma generate`
+5. เปิด backend และ frontend ตามขั้นตอนด้านบน
+
+เมื่อ Restore backup แล้ว ไม่ต้องรัน `prisma migrate dev` หรือ `npm run seed` ซ้ำบนฐานข้อมูลนี้ หากต้องการฐานทดสอบใหม่ตั้งแต่ต้น ให้สร้างฐานว่างและใช้คำสั่ง migrate/seed แทนการ Restore
+
 ## บัญชีทดสอบ
 
 | บทบาท | อีเมล | รหัสผ่าน |
